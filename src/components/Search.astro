@@ -1,0 +1,179 @@
+<div class="search" data-search hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input class="search-input" type="search" placeholder="搜索笔记…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索关键词" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" role="listbox" aria-label="搜索结果"></div>
+    <p class="search-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  type PagefindResult = { url: string; excerpt: string; meta: Record<string, string> };
+  type PagefindModule = {
+    options(opts: Record<string, unknown>): Promise<void>;
+    debouncedSearch(query: string): Promise<{ results: Array<{ data(): Promise<PagefindResult> }> }>;
+  };
+
+  const MAX_RESULTS = 10;
+
+  const rootElement = document.querySelector<HTMLElement>('[data-search]');
+  if (rootElement) {
+    // 赋值给局部常量，让 TypeScript 在下面的闭包中保持非空收窄
+    const root = rootElement;
+    const input = root.querySelector<HTMLInputElement>('.search-input')!;
+    const list = root.querySelector<HTMLElement>('.search-results')!;
+    const status = root.querySelector<HTMLElement>('.search-status')!;
+
+    let pagefind: PagefindModule | null | undefined;
+    let items: HTMLAnchorElement[] = [];
+    let activeIndex = -1;
+
+    // 索引文件由 `pagefind --site dist` 在构建后生成，按需加载；dev 模式下不存在。
+    // 类型必须标成 string 而不是字面量，否则 TypeScript 会尝试解析这个模块。
+    const pagefindUrl: string = '/pagefind/pagefind.js';
+
+    async function ensureIndex(): Promise<PagefindModule | null> {
+      if (pagefind !== undefined) return pagefind;
+      if (import.meta.env.DEV) {
+        pagefind = null;
+        return pagefind;
+      }
+      try {
+        // 必须通过变量导入：写成字符串字面量时，Vite 开发服务器会尝试静态解析这个
+        // 构建后才存在的路径并报错（@vite-ignore 注释对字面量在 Vite 8 中不生效）
+        const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindModule;
+        await mod.options({ baseUrl: '/' });
+        pagefind = mod;
+      } catch {
+        pagefind = null;
+      }
+      return pagefind;
+    }
+
+    function setActive(index: number) {
+      activeIndex = index;
+      items.forEach((item, i) => item.classList.toggle('active', i === index));
+      items[index]?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function reset() {
+      items = [];
+      activeIndex = -1;
+      list.innerHTML = '';
+    }
+
+    function render(results: PagefindResult[], term: string) {
+      reset();
+      if (results.length === 0) {
+        status.textContent = `没有找到与“${term}”相关的内容`;
+        return;
+      }
+      status.textContent =
+        results.length === MAX_RESULTS ? `显示前 ${MAX_RESULTS} 条结果，试试更具体的关键词` : `找到 ${results.length} 条结果`;
+
+      for (const result of results) {
+        const link = document.createElement('a');
+        link.href = result.url;
+        link.className = 'search-item';
+        link.setAttribute('role', 'option');
+
+        const title = document.createElement('span');
+        title.className = 'search-item-title';
+        title.textContent = result.meta.title ?? result.url;
+
+        // excerpt 是 Pagefind 生成的片段 HTML，只包含 <mark> 标签
+        const excerpt = document.createElement('span');
+        excerpt.className = 'search-item-excerpt';
+        excerpt.innerHTML = result.excerpt;
+
+        link.append(title, excerpt);
+        list.append(link);
+        items.push(link);
+      }
+      setActive(0);
+    }
+
+    async function open() {
+      root.hidden = false;
+      document.documentElement.classList.add('search-open');
+      reset();
+      input.value = '';
+      status.textContent = '正在加载搜索索引…';
+      input.focus();
+      const index = await ensureIndex();
+      if (!index) {
+        status.textContent = '搜索索引仅在构建后可用，请先运行 npm run build。';
+      } else if (!input.value.trim()) {
+        status.textContent = '输入关键词开始搜索';
+      }
+    }
+
+    function close() {
+      root.hidden = true;
+      document.documentElement.classList.remove('search-open');
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const term = input.value.trim();
+      if (!term) {
+        reset();
+        status.textContent = '输入关键词开始搜索';
+        return;
+      }
+      status.textContent = '搜索中…';
+      timer = setTimeout(async () => {
+        const index = await ensureIndex();
+        if (!index) {
+          status.textContent = '搜索索引仅在构建后可用，请先运行 npm run build。';
+          return;
+        }
+        const search = await index.debouncedSearch(term);
+        if (input.value.trim() !== term) return;
+        const results = await Promise.all(Array.from(search.results).slice(0, MAX_RESULTS).map((r) => r.data()));
+        render(results, term);
+      }, 150);
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (items.length) setActive(Math.min(activeIndex + 1, items.length - 1));
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (items.length) setActive(Math.max(activeIndex - 1, 0));
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        items[activeIndex]?.click();
+      }
+    });
+
+    root.querySelector('[data-search-close]')?.addEventListener('click', close);
+    document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', open));
+
+    document.addEventListener('keydown', (event) => {
+      const target = event.target as HTMLElement | null;
+      const typing = !!target && (target.isContentEditable || /input|textarea|select/i.test(target.tagName));
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (root.hidden) open();
+        else close();
+      } else if (event.key === '/' && !typing && root.hidden) {
+        event.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

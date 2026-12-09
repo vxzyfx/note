@@ -1,0 +1,163 @@
+---
+import SidebarGroup from './SidebarGroup.astro';
+import { countPages, type DocSet } from '../lib/sidebar';
+
+interface Props {
+  /** 全部文档集，用于顶部的切换器 */
+  sets: DocSet[];
+  /** 当前页面所属的文档集，侧栏只展示它的导航 */
+  current: DocSet;
+  currentId: string;
+}
+
+const { sets, current, currentId } = Astro.props;
+---
+
+<aside class="sidebar" id="sidebar" data-sidebar aria-label="侧边栏">
+  <!-- 文档集标题 + 切换器 -->
+  <div class="sidebar-set" data-sidebar-set>
+    <button class="icon-btn sidebar-close" type="button" data-sidebar-close aria-label="关闭侧栏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    {
+      current.href ? (
+        <a class="sidebar-set-name" href={current.href} title={current.label}>
+          {current.label}
+        </a>
+      ) : (
+        <span class="sidebar-set-name">{current.label}</span>
+      )
+    }
+    <button
+      class="icon-btn set-toggle"
+      type="button"
+      data-set-toggle
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="set-menu"
+      aria-label="切换文档集"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+
+    <ul class="set-menu" id="set-menu" data-set-menu hidden aria-label="所有文档集">
+      {
+        sets
+          .filter((set) => set.href)
+          .map((set) => (
+            <li>
+              <a href={set.href} aria-current={set.key === current.key ? 'true' : undefined}>
+                <span class="set-menu-label">{set.label}</span>
+                <span class="set-menu-count">{countPages(set)} 篇</span>
+              </a>
+            </li>
+          ))
+      }
+    </ul>
+  </div>
+
+  <!-- 当前文档集的导航 -->
+  <nav aria-label={`${current.label}文档集`}>
+    <ul class="sb-list">
+      {
+        current.items.map((child) =>
+          child.kind === 'link' ? (
+            <li>
+              <a class:list={['sb-link', { active: child.id === currentId }]} href={child.href} aria-current={child.id === currentId ? 'page' : undefined}>
+                {child.label}
+              </a>
+            </li>
+          ) : (
+            <SidebarGroup node={child} currentId={currentId} />
+          ),
+        )
+      }
+    </ul>
+  </nav>
+</aside>
+<div class="sidebar-overlay" data-sidebar-close aria-hidden="true"></div>
+
+<script>
+  const root = document.documentElement;
+  const openButton = document.querySelector('[data-sidebar-open]');
+  const sidebar = document.querySelector('[data-sidebar]');
+
+  const setDrawer = (open: boolean) => {
+    root.classList.toggle('sidebar-open', open);
+    openButton?.setAttribute('aria-expanded', String(open));
+  };
+
+  openButton?.addEventListener('click', () => setDrawer(true));
+  document.querySelectorAll('[data-sidebar-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
+  // 点击任意链接后收起抽屉（移动端）
+  sidebar?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setDrawer(false);
+  });
+
+  // 文档集切换下拉
+  const setBox = document.querySelector<HTMLElement>('[data-sidebar-set]');
+  const setToggle = document.querySelector<HTMLButtonElement>('[data-set-toggle]');
+  const setMenu = document.querySelector<HTMLElement>('[data-set-menu]');
+
+  let menuOpen = false;
+  const setMenuState = (open: boolean) => {
+    menuOpen = open;
+    if (!setMenu) return;
+    setMenu.hidden = !open;
+    setToggle?.setAttribute('aria-expanded', String(open));
+  };
+
+  setToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setMenuState(!menuOpen);
+  });
+  document.addEventListener('click', (event) => {
+    if (menuOpen && setBox && !setBox.contains(event.target as Node)) setMenuState(false);
+  });
+  // Esc：优先收起切换下拉，其次收起移动端抽屉
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (menuOpen) {
+      setMenuState(false);
+      setToggle?.focus();
+    } else {
+      setDrawer(false);
+    }
+  });
+
+  // 记住各子目录分组的展开状态；当前页面所在的分组始终展开
+  const STORAGE_KEY = 'sidebar:open';
+  let saved: Record<string, boolean> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') ?? {};
+  } catch {
+    saved = {};
+  }
+
+  const groups = document.querySelectorAll<HTMLDetailsElement>('details[data-sb-key]');
+  for (const group of groups) {
+    const key = group.dataset.sbKey!;
+    if (key in saved && !group.hasAttribute('data-sb-current')) {
+      group.open = Boolean(saved[key]);
+    }
+  }
+
+  document.addEventListener(
+    'toggle',
+    (event) => {
+      const group = event.target as HTMLDetailsElement;
+      if (!(group instanceof HTMLDetailsElement) || !group.dataset.sbKey) return;
+      saved[group.dataset.sbKey] = group.open;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch {
+        // 忽略
+      }
+    },
+    true,
+  );
+</script>

@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import Search from '../components/Search.astro';
+import { SITE } from '../lib/site';
+import type { Heading } from '../lib/docs';
+import { findDocSet, type DocSet } from '../lib/sidebar';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 传入则渲染左侧侧栏；侧栏只显示 currentId 所属文档集的导航 */
+  sets?: DocSet[];
+  currentId?: string;
+  /** 传入则渲染右侧目录（只取二级 / 三级标题） */
+  headings?: Heading[];
+  /** 不被搜索引擎收录（例如 404） */
+  noindex?: boolean;
+}
+
+const { title, description, sets, currentId, headings = [], noindex = false } = Astro.props;
+
+const siteName = SITE.title;
+const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
+const pageDescription = description ?? SITE.description;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
+
+const tocItems = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const currentSet = sets && currentId ? findDocSet(sets, currentId) : undefined;
+const hasSidebar = Boolean(sets?.length && currentSet);
+const hasToc = hasSidebar && tocItems.length > 0;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- 在首次绘制前确定主题，避免闪烁：优先用户选择，其次跟随系统 -->
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          /* 忽略 */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <Header showMenu={hasSidebar} />
+
+    <div class="shell" data-has-sidebar={hasSidebar || undefined} data-has-toc={hasToc || undefined}>
+      {hasSidebar && sets && currentSet && <Sidebar sets={sets} current={currentSet} currentId={currentId ?? ''} />}
+      <main class="main" id="main">
+        <slot />
+      </main>
+      {hasToc && <Toc headings={tocItems} />}
+    </div>
+
+    <Search />
+  </body>
+</html>

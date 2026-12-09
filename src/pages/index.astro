@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { HOME_ID, getDocs } from '../lib/docs';
+import { buildDocSets, countPages } from '../lib/sidebar';
+
+const docs = await getDocs();
+const home = docs.find((doc) => doc.id === HOME_ID);
+if (!home) {
+  throw new Error('缺少 src/content/docs/index.md，无法渲染首页');
+}
+
+const sets = buildDocSets(docs);
+const { Content } = await render(home);
+---
+
+<BaseLayout title={SITE.title} description={home.data.description}>
+  <div class="home">
+    <section class="hero">
+      <h1>{home.data.title}</h1>
+      <p>{home.data.description}</p>
+    </section>
+
+    <section class="cards" aria-label="文档集">
+      {
+        sets
+          .filter((set) => set.href)
+          .map((set) => (
+            <a class="card" href={set.href}>
+              <span class="card-label">{set.label}</span>
+              {set.index?.data.description && <span class="card-desc">{set.index.data.description}</span>}
+              <span class="card-count">{countPages(set)} 篇</span>
+            </a>
+          ))
+      }
+    </section>
+
+    <div class="prose home-note">
+      <Content />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+import type { Heading } from '../lib/docs';
+
+interface Props {
+  /** 已经筛选过的二级 / 三级标题 */
+  headings: Heading[];
+}
+
+interface TocEntry {
+  heading: Heading;
+  children: Heading[];
+}
+
+const { headings } = Astro.props;
+
+// 把三级标题嵌套到前面最近的二级标题下；页面没有二级标题时，三级标题作为顶层
+const entries: TocEntry[] = [];
+for (const heading of headings) {
+  if (heading.depth === 2 || entries.length === 0) {
+    entries.push({ heading, children: [] });
+  } else {
+    entries[entries.length - 1].children.push(heading);
+  }
+}
+---
+
+<aside class="toc" data-toc aria-label="本页目录">
+  <p class="toc-title">本页目录</p>
+  <ul class="toc-list">
+    {
+      entries.map(({ heading, children }) => (
+        <li>
+          <a class="toc-link" href={`#${heading.slug}`}>
+            {heading.text}
+          </a>
+          {children.length > 0 && (
+            <ul class="toc-list">
+              {children.map((child) => (
+                <li>
+                  <a class="toc-link" href={`#${child.slug}`}>
+                    {child.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</aside>
+
+<script>
+  const toc = document.querySelector('[data-toc]');
+  // href 中的中文会被浏览器百分号编码，统一解码后再和 heading.id 比较
+  const links = toc
+    ? [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((link) => ({
+        link,
+        id: decodeURIComponent(link.hash.slice(1)),
+      }))
+    : [];
+  const targets = links
+    .map(({ link, id }) => ({ link, heading: document.getElementById(id) }))
+    .filter((item): item is { link: HTMLAnchorElement; heading: HTMLElement } => item.heading !== null);
+
+  if (toc && targets.length > 0) {
+    const setActive = (id: string | undefined) => {
+      for (const { link } of targets) {
+        link.classList.toggle('active', !!id && decodeURIComponent(link.hash) === `#${id}`);
+      }
+    };
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      // 页头是 sticky 的，用它实际渲染高度作为阈值；锚点跳转后标题停在 scroll-padding-top 处，
+      // 阈值略大于该值，保证跳转后对应目录项立即高亮
+      const header = document.querySelector<HTMLElement>('.header');
+      const headerHeight = header?.getBoundingClientRect().height ?? 0;
+      const threshold = headerHeight + 32;
+      let current: string | undefined = targets[0].heading.id;
+      for (const { heading } of targets) {
+        if (heading.getBoundingClientRect().top - threshold <= 0) current = heading.id;
+        else break;
+      }
+      // 页面滚动到底部时，高亮最后一个标题
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = targets[targets.length - 1].heading.id;
+      }
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>

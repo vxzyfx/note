@@ -1,14 +1,5 @@
 ---
 title: 分组密码模式
-head:
-  - tag: link
-    attrs:
-      rel: canonical
-      href: /23-encryption/41-block-modes/
-  - tag: meta
-    attrs:
-      property: og:url
-      content: /23-encryption/41-block-modes/
 description: 说明 ECB、CBC、CFB、OFB、CTR、GCM 等模式的边界和选择建议。
 ---
 

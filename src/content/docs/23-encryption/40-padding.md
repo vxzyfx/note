@@ -1,14 +1,5 @@
 ---
 title: 分组密码填充
-head:
-  - tag: link
-    attrs:
-      rel: canonical
-      href: /23-encryption/40-padding/
-  - tag: meta
-    attrs:
-      property: og:url
-      content: /23-encryption/40-padding/
 description: 说明分组密码常见填充方式及其使用边界。
 ---
 

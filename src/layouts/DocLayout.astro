@@ -1,0 +1,108 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Pagination from '../components/Pagination.astro';
+import { formatDate, getDocs, type DocEntry, type Heading } from '../lib/docs';
+import { buildDocSets, findDocSet, flattenDocSet, getPagination } from '../lib/sidebar';
+import { lastModifiedOf } from '../lib/git';
+
+interface Props {
+  entry: DocEntry;
+  headings: Heading[];
+}
+
+const { entry, headings } = Astro.props;
+
+const docs = await getDocs();
+const sets = buildDocSets(docs);
+// 侧栏和翻页都只覆盖当前文档集
+const set = findDocSet(sets, entry.id);
+const { prev, next } = getPagination(set ? flattenDocSet(set) : [], entry.id);
+const updated = lastModifiedOf(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  sets={sets}
+  currentId={entry.id}
+  headings={headings}
+>
+  <article class="doc" data-pagefind-body>
+    <header class="doc-header">
+      <h1 class="doc-title">{entry.data.title}</h1>
+      {
+        updated && (
+          <p class="doc-updated" data-pagefind-ignore>
+            最后更新于 <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <Pagination prev={prev} next={next} />
+</BaseLayout>
+
+<script>
+  const prose = document.querySelector<HTMLElement>('.doc .prose');
+  if (prose) {
+    // 标题悬停锚点链接
+    for (const heading of prose.querySelectorAll<HTMLElement>('h2[id], h3[id], h4[id], h5[id]')) {
+      const anchor = document.createElement('a');
+      anchor.href = `#${heading.id}`;
+      anchor.className = 'heading-anchor';
+      anchor.textContent = '#';
+      anchor.setAttribute('aria-label', '此标题的锚点链接');
+      heading.append(anchor);
+    }
+
+    // 表格外包一层，支持横向滚动
+    for (const table of prose.querySelectorAll('table')) {
+      if (table.parentElement?.classList.contains('table-wrap')) continue;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.before(wrap);
+      wrap.append(table);
+    }
+
+    // 代码块：加语言标签和复制按钮
+    for (const pre of prose.querySelectorAll<HTMLElement>('pre')) {
+      if (pre.closest('.code-block') || pre.classList.contains('mermaid')) continue;
+      const lang = pre.getAttribute('data-language') || 'text';
+
+      const block = document.createElement('div');
+      block.className = 'code-block';
+
+      const bar = document.createElement('div');
+      bar.className = 'code-bar';
+
+      const label = document.createElement('span');
+      label.className = 'code-lang';
+      label.textContent = lang;
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.textContent = '复制';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+          button.textContent = '已复制';
+        } catch {
+          button.textContent = '复制失败';
+        }
+        setTimeout(() => {
+          button.textContent = '复制';
+        }, 1500);
+      });
+
+      bar.append(label, button);
+      pre.before(block);
+      block.append(bar, pre);
+    }
+  }
+</script>

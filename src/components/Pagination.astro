@@ -1,0 +1,31 @@
+---
+import type { SidebarLink } from '../lib/sidebar';
+
+interface Props {
+  prev?: SidebarLink;
+  next?: SidebarLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="pagination" aria-label="上一页与下一页">
+      {prev ? (
+        <a class="page-link prev" href={prev.href} rel="prev">
+          <span class="page-link-label">← 上一页</span>
+          <span class="page-link-title">{prev.label}</span>
+        </a>
+      ) : (
+        <span aria-hidden="true" />
+      )}
+      {next && (
+        <a class="page-link next" href={next.href} rel="next">
+          <span class="page-link-label">下一页 →</span>
+          <span class="page-link-title">{next.label}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

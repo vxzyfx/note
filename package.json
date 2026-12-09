@@ -3,10 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "cfbuild": "git fetch --unshallow && astro build",
+    "cfbuild": "git fetch --unshallow && npm run build",
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "docs:lint": "markdownlint-cli2 \"README.md\" \"DOCS_STYLE.md\" \"src/content/docs/**/*.md\"",
@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
-    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
     "astro-mermaid": "2.2.2",
     "mermaid": "^11.12.2",
@@ -29,6 +29,7 @@
     "echarts": "^6.0.0",
     "linkinator": "7.6.1",
     "markdownlint-cli2": "0.22.1",
+    "pagefind": "^1.6.0",
     "textlint": "15.7.1",
     "textlint-rule-preset-zh-technical-writing": "0.0.3",
     "unist-util-visit": "^5.0.0"

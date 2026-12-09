@@ -1,16 +1,22 @@
 # shug 的笔记库
 
-这是一个基于 Starlight 的中文笔记站点，内容按主题合集整理，适合直接浏览或本地维护。
+这是一个基于 Astro 的中文笔记站点，主题自行实现（见 `src/layouts`、`src/components` 和 `src/styles/global.css`），内容按主题合集整理，适合直接浏览或本地维护。
 
 ## 常用命令
 
 - `npm install`：安装项目依赖，首次克隆后先跑这个命令。
-- `npm run dev`：启动本地开发站点，适合边改边看。
-- `npm run build`：生成正式构建产物，检查站点能否成功打包。
+- `npm run dev`：启动本地开发站点，适合边改边看。开发模式下搜索不可用，因为搜索索引只在构建后生成。
+- `npm run build`：生成正式构建产物，并用 Pagefind 建立搜索索引，检查站点能否成功打包。
 - `npm run docs:check`：执行文档检查流程，包含格式、拼写、链接和构建验证。
+
+## 目录结构
+
+- `src/content/docs/`：笔记内容。每个一级目录是一个文档集，目录下的 `index.md` 是文档集的入口页。
+- `src/lib/sidebar.ts`：文档集的顺序和显示名称；文档页左侧只显示当前文档集的导航，顶部下拉可切换到其他文档集。页面列表从内容目录自动生成。
+- `astro.config.mjs`：Markdown 处理器配置（GFM、公式、echarts、mermaid）以及 sitemap 集成。
 
 ## 写作规范
 
-提交或修改文档前，先看 [DOCS_STYLE.md](DOCS_STYLE.md)。里面说明了中文优先写法、Starlight 路由链接规则和参考资料要求。
+提交或修改文档前，先看 [DOCS_STYLE.md](DOCS_STYLE.md)。里面说明了中文优先写法、相对链接路由规则和参考资料要求。
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+[![Built with Astro](https://astro.badg.es/v2/built-with-astro/tiny.svg)](https://astro.build)

@@ -1,5 +1,5 @@
 {
-  // Keep standard markdownlint rules, but account for Starlight frontmatter,
+  // Keep standard markdownlint rules, but account for page frontmatter,
   // generated route docs, math/code-heavy notes, and Chinese headings.
   "frontMatter": "^---\\s*(\\r?\\n|\\r)[\\s\\S]*?(\\r?\\n|\\r)---\\s*(\\r?\\n|\\r|$)",
   "gitignore": true,

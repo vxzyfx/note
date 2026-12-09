@@ -1,0 +1,53 @@
+---
+import SidebarGroup from './SidebarGroup.astro';
+import { containsPage, type SidebarGroup as SidebarGroupNode } from '../lib/sidebar';
+
+/**
+ * 递归渲染侧栏分组：页面作为链接，含子目录的分组作为可展开的 details。
+ */
+interface Props {
+  node: SidebarGroupNode;
+  currentId: string;
+}
+
+const { node, currentId } = Astro.props;
+const isCurrent = containsPage(node, currentId);
+const labelId = `sb-label-${node.key.replace(/[^a-zA-Z0-9-]/g, '-')}`;
+---
+
+<li class="sb-group">
+  <details data-sb-key={node.key} data-sb-current={isCurrent || undefined} open={isCurrent}>
+    <summary class="sb-group-row" aria-labelledby={labelId}>
+      <svg class="sb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+      {
+        node.href ? (
+          <a id={labelId} class="sb-group-label" href={node.href} aria-current={node.id === currentId ? 'page' : undefined}>
+            {node.label}
+          </a>
+        ) : (
+          <span id={labelId} class="sb-group-label">
+            {node.label}
+          </span>
+        )
+      }
+    </summary>
+
+    <ul class="sb-group-items">
+      {
+        node.items.map((child) =>
+          child.kind === 'link' ? (
+            <li>
+              <a class:list={['sb-link', { active: child.id === currentId }]} href={child.href} aria-current={child.id === currentId ? 'page' : undefined}>
+                {child.label}
+              </a>
+            </li>
+          ) : (
+            <SidebarGroup node={child} currentId={currentId} />
+          ),
+        )
+      }
+    </ul>
+  </details>
+</li>
