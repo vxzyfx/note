@@ -14,6 +14,7 @@
 - `src/content/docs/`：笔记内容。每个一级目录是一个文档集，目录下的 `index.md` 是文档集的入口页。
 - `src/lib/sidebar.ts`：文档集的顺序和显示名称；文档页左侧只显示当前文档集的导航，顶部下拉可切换到其他文档集。页面列表从内容目录自动生成。
 - `astro.config.mjs`：Markdown 处理器配置（GFM、公式、echarts、mermaid）以及 sitemap 集成。
+- `integrations/`：项目内自实现的 Astro 集成，每个集成一个子目录（目前只有把 `echarts` 代码块渲染成 SVG 的 `integrations/echarts`）。
 
 ## 写作规范
 

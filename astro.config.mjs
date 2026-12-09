@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import mermaid from 'astro-mermaid';
-import echarts from './echarts-integration.mjs';
+import echarts from './integrations/echarts/index.mjs';
 import remarkMath from 'remark-math';
 import rehypeMathJax from 'rehype-mathjax';
 
