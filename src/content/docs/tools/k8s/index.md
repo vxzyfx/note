@@ -2,7 +2,7 @@
 title: Kubernetes 目录
 description: 收录 Kubernetes 基础、kubeadm 安装和二进制安装笔记。
 label: "kubernetes"
-order: 2500
+order: 500
 ---
 
 1. [Kubernetes 介绍](introduce)
