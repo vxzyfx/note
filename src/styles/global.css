@@ -314,7 +314,8 @@ kbd {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  margin: -1.25rem -0.75rem 0.75rem;
+  /* 上/左/右负 margin 抵消侧栏内边距；下边距是分割线到第一项的距离，要明显大于标题到线的距离 */
+  margin: -1.25rem -0.75rem 1.25rem;
   padding: 0.9rem 0.75rem 0.6rem;
   background: var(--bg-soft);
   border-bottom: 1px solid var(--border);
@@ -1178,7 +1179,7 @@ a.sb-group-label:hover {
 
   .sidebar-set {
     height: var(--header-h);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.75rem;
     padding: 0 0.5rem 0 0.25rem;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
