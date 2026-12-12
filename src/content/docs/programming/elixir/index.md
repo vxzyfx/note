@@ -1,7 +1,7 @@
 ---
 title: elixir语言
 label: "Elixir"
-order: 1600
+order: 2100
 ---
 
 ## 介绍

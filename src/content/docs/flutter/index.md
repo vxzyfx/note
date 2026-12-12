@@ -1,8 +1,8 @@
 ---
 title: Flutter 目录
-description: 收录 Flutter 与 Dart 相关笔记。
+description: 收录 Flutter 框架相关笔记。
 label: "Flutter"
 order: 500
 ---
 
-1. [Dart 笔记](dart)
+Dart 语言的笔记在编程语言中：[Dart](../programming/dart)。

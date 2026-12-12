@@ -1,6 +1,8 @@
 ---
-title: Object-C编程语言
-order: 200
+title: Objective-C 编程语言
+description: Objective-C 语言基础语法、消息传递、对象和泛型笔记。
+label: "Objective-C"
+order: 300
 ---
 
 Objective-C（常简称为 Obj-C）是一种面向对象的编程语言，最初由 Brad Cox 和 Tom Love 在 20 世纪 80 年代初开发。它在 Apple 的 macOS 和 iOS 开发中曾被广泛使用，但现在大部分已被 Swift 替代。Objective-C 在 C 语言的基础上增加了 Smalltalk 风格的消息传递机制，使得编程更加动态和灵活。

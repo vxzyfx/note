@@ -1,6 +1,8 @@
 ---
-title: Swift语言
-order: 300
+title: Swift 语言
+description: Swift 语言基础语法、类与扩展、泛型、错误处理和并发笔记。
+label: "Swift"
+order: 400
 ---
 
 Swift 是由 Apple 开发的一种现代编程语言，设计用于 iOS、macOS、watchOS 和 tvOS 应用程序的开发。以下是 Swift 语言的一些基本语法介绍：

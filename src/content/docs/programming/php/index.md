@@ -1,7 +1,7 @@
 ---
 title: PHP语法基础
 label: "PHP"
-order: 1800
+order: 2300
 ---
 
 PHP（超文本预处理器）是一种广泛应用于 Web 开发的通用开源脚本语言。

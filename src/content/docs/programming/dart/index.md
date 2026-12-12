@@ -1,6 +1,8 @@
 ---
 title: Dart 笔记
-order: 100
+description: Dart 语言基础语法、空安全、类和并发笔记。
+label: "Dart"
+order: 600
 ---
 
 ## Hello World

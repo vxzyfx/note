@@ -1,7 +1,8 @@
 ---
 title: CSS 基础
 description: CSS 基础语法和选择器速览
-order: 200
+label: "CSS"
+order: 1000
 ---
 
 ## 什么是 CSS?
