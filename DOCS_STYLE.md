@@ -18,10 +18,11 @@
 1. `src/content/docs/**/*.md` 页面应保留 frontmatter。
 2. `title` 必填。
 3. `description` 优先补齐，尤其是目录页和概览页。
-4. 目录页（`index.md`）的 `description` 会显示在首页的分类卡片上，优先写清这个目录收录了什么。
+4. 文档集目录页（一级目录的 `index.md`）的 `description` 会显示在首页的分类卡片上，优先写清这个目录收录了什么。
 5. `order` 必填（首页 `src/content/docs/index.md` 除外），非负整数，同一目录下不能重复，构建时会校验。新页面按 100 的步长编号，中间留空隙方便插入。
-6. `order` 只在同一目录内比较：页面看自己的 `order`，子目录看它 `index.md` 的 `order`，文档集看它 `index.md` 的 `order` 和 `label`。`label` 是侧栏、切换器和首页卡片上显示的名称。
+6. `order` 只在同一目录内比较：页面看自己的 `order`，子目录看它 `index.md` 的 `order`。页面的 `label` 是侧栏、文档集切换器和首页卡片上显示的名称，不写则用 `title`，一般只有目录页需要写。
 7. 文件名和目录名只写语义 slug，不加数字前缀；顺序只由 `order` 决定。
+8. 一级目录是文档集，同类主题放在同一个文档集的子目录里（例如 `programming/` 下每种编程语言一个子目录），子目录可以继续嵌套（例如 `programming/cpp/tools`）。
 
 ### 标题层级
 

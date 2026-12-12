@@ -9,7 +9,7 @@ export interface SidebarLink {
 
 export interface SidebarGroup {
   kind: 'group';
-  /** 显示名称 */
+  /** 显示名称：子目录 index.md 的 label，没有则用 title */
   label: string;
   /** 稳定标识（目录路径），用于记住展开状态 */
   key: string;
@@ -41,6 +41,7 @@ const collator = new Intl.Collator('en', { numeric: true });
  * 递归生成 dir 下的直接子节点：页面作为链接，含子目录的作为可展开分组。
  * 排序依据是 frontmatter 的 order（子目录取它 index.md 的 order），而不是文件名；
  * order 相同时按名称做数值感知比较，保证顺序稳定。
+ * 分组和目录页的显示名称取 `label`，没有则用 `title`。
  */
 function buildChildren(docs: DocEntry[], dir: string): SidebarNode[] {
   const prefix = `${dir}/`;
@@ -65,12 +66,12 @@ function buildChildren(docs: DocEntry[], dir: string): SidebarNode[] {
           kind: 'link',
           id,
           href: docHref(id),
-          label: slot.page!.data.title,
+          label: slot.page!.data.label ?? slot.page!.data.title,
         };
       }
       return {
         kind: 'group',
-        label: slot.page?.data.title ?? name,
+        label: slot.page?.data.label ?? slot.page?.data.title ?? name,
         key: id,
         id: slot.page ? id : undefined,
         href: slot.page ? docHref(id) : undefined,
@@ -98,7 +99,7 @@ export function buildDocSets(docs: DocEntry[]): DocSet[] {
     );
 }
 
-/** 找到某个页面所属的文档集（页面 id 形如 encryption、encryption/aes、cpp/tools/gcc） */
+/** 找到某个页面所属的文档集（页面 id 形如 programming、programming/rust、programming/cpp/tools/gcc） */
 export function findDocSet(sets: DocSet[], pageId: string): DocSet | undefined {
   return sets.find((set) => pageId === set.key || pageId.startsWith(`${set.key}/`));
 }
