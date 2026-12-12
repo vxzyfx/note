@@ -8,5 +8,6 @@
   "retryErrorsJitter": 1000,
   "timeout": 20000,
   "redirects": "allow",
-  "requireHttps": "off"
+  "requireHttps": "off",
+  "skip": "^https://note\\.shug\\.site/"
 }

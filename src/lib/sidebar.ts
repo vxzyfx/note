@@ -1,43 +1,4 @@
-import { docHref, type DocEntry } from './docs';
-
-export interface DocSetConfig {
-  /** 侧栏和切换器中显示的名称 */
-  label: string;
-  /** src/content/docs 下的一级目录名 */
-  dir: string;
-}
-
-/**
- * 文档集：src/content/docs 下的每个一级目录就是一个文档集，
- * 这里定义它们的顺序和显示名称。文档集内的页面列表从内容目录自动生成。
- */
-export const DOC_SETS: DocSetConfig[] = [
-  { label: '前端', dir: '1-frontend' },
-  { label: '数据库', dir: '2-database' },
-  { label: 'C/CPP', dir: '3-cpp' },
-  { label: 'golang', dir: '4-go' },
-  { label: 'Flutter', dir: '5-flutter' },
-  { label: '苹果', dir: '6-apple' },
-  { label: '笔记', dir: '7-note' },
-  { label: 'Linux', dir: '8-linux' },
-  { label: '协议', dir: '9-protocol' },
-  { label: 'Rust', dir: '10-rust' },
-  { label: 'Javascript', dir: '11-javascript' },
-  { label: 'Kotlin', dir: '12-kotlin' },
-  { label: 'Java', dir: '13-java' },
-  { label: 'Python', dir: '14-python' },
-  { label: '其他语言', dir: '15-other-language' },
-  { label: '汇编', dir: '16-asm' },
-  { label: 'AI', dir: '17-ai' },
-  { label: 'C#', dir: '18-csharp' },
-  { label: '区块链', dir: '19-blockchain' },
-  { label: '文件系统', dir: '20-fs' },
-  { label: '安卓', dir: '21-android' },
-  { label: 'Spring', dir: '22-spring' },
-  { label: '加密', dir: '23-encryption' },
-  { label: '容器技术', dir: '24-container' },
-  { label: 'kubernetes', dir: '25-k8s' },
-];
+import { compareDocs, compareOrder, docHref, isDocSetIndex, type DocEntry } from './docs';
 
 export interface SidebarLink {
   kind: 'link';
@@ -62,14 +23,14 @@ export type SidebarNode = SidebarLink | SidebarGroup;
 
 /** 一个文档集（一级目录）及其导航树 */
 export interface DocSet {
-  /** 目录名，例如 3-cpp */
+  /** 目录名，例如 encryption */
   key: string;
-  /** 来自 DOC_SETS 配置的显示名称 */
+  /** 来自 index.md frontmatter 的 label */
   label: string;
   /** 目录的 index 页面 */
-  index?: DocEntry;
-  /** index 页面路由；没有 index 时不可点击 */
-  href?: string;
+  index: DocEntry;
+  /** index 页面路由 */
+  href: string;
   /** 目录下的页面和子目录 */
   items: SidebarNode[];
 }
@@ -78,7 +39,8 @@ const collator = new Intl.Collator('en', { numeric: true });
 
 /**
  * 递归生成 dir 下的直接子节点：页面作为链接，含子目录的作为可展开分组。
- * 排序依据是文件/目录名（而不是中文标题），这样带数字前缀的文件按编号顺序排列。
+ * 排序依据是 frontmatter 的 order（子目录取它 index.md 的 order），而不是文件名；
+ * order 相同时按名称做数值感知比较，保证顺序稳定。
  */
 function buildChildren(docs: DocEntry[], dir: string): SidebarNode[] {
   const prefix = `${dir}/`;
@@ -95,7 +57,7 @@ function buildChildren(docs: DocEntry[], dir: string): SidebarNode[] {
   }
 
   return [...slots.entries()]
-    .sort(([a], [b]) => collator.compare(a, b))
+    .sort(([a, sa], [b, sb]) => compareOrder(sa.page?.data.order, sb.page?.data.order) || collator.compare(a, b))
     .map(([name, slot]): SidebarNode => {
       const id = `${dir}/${name}`;
       if (!slot.hasChildren) {
@@ -117,25 +79,26 @@ function buildChildren(docs: DocEntry[], dir: string): SidebarNode[] {
     });
 }
 
-/** 根据配置和内容集合生成全部文档集 */
+/**
+ * 文档集：src/content/docs 下的每个一级目录就是一个文档集，
+ * 顺序来自其 index.md 的 order，显示名称来自 label，页面列表从内容目录自动生成。
+ */
 export function buildDocSets(docs: DocEntry[]): DocSet[] {
-  const sets: DocSet[] = [];
-  for (const config of DOC_SETS) {
-    const index = docs.find((doc) => doc.id === config.dir);
-    const items = buildChildren(docs, config.dir);
-    if (!index && items.length === 0) continue;
-    sets.push({
-      key: config.dir,
-      label: config.label,
-      index,
-      href: index ? docHref(index.id) : undefined,
-      items,
-    });
-  }
-  return sets;
+  return docs
+    .filter(isDocSetIndex)
+    .sort(compareDocs)
+    .map(
+      (index): DocSet => ({
+        key: index.id,
+        label: index.data.label ?? index.data.title,
+        index,
+        href: docHref(index.id),
+        items: buildChildren(docs, index.id),
+      }),
+    );
 }
 
-/** 找到某个页面所属的文档集（页面 id 形如 3-cpp、3-cpp/1-c、3-cpp/tools/2-make） */
+/** 找到某个页面所属的文档集（页面 id 形如 encryption、encryption/aes、cpp/tools/gcc） */
 export function findDocSet(sets: DocSet[], pageId: string): DocSet | undefined {
   return sets.find((set) => pageId === set.key || pageId.startsWith(`${set.key}/`));
 }
@@ -156,7 +119,7 @@ export function flattenDocSet(set: DocSet): SidebarLink[] {
       }
     }
   };
-  if (set.index && set.href) links.push({ kind: 'link', id: set.key, href: set.href, label: set.index.data.title });
+  links.push({ kind: 'link', id: set.key, href: set.href, label: set.index.data.title });
   walk(set.items);
   return links;
 }

@@ -21,15 +21,9 @@ const { sets, current, currentId } = Astro.props;
         <path d="M18 6 6 18M6 6l12 12" />
       </svg>
     </button>
-    {
-      current.href ? (
-        <a class="sidebar-set-name" href={current.href} title={current.label}>
-          {current.label}
-        </a>
-      ) : (
-        <span class="sidebar-set-name">{current.label}</span>
-      )
-    }
+    <a class="sidebar-set-name" href={current.href} title={current.label}>
+      {current.label}
+    </a>
     <button
       class="icon-btn set-toggle"
       type="button"
@@ -46,16 +40,14 @@ const { sets, current, currentId } = Astro.props;
 
     <ul class="set-menu" id="set-menu" data-set-menu hidden aria-label="所有文档集">
       {
-        sets
-          .filter((set) => set.href)
-          .map((set) => (
-            <li>
-              <a href={set.href} aria-current={set.key === current.key ? 'true' : undefined}>
-                <span class="set-menu-label">{set.label}</span>
-                <span class="set-menu-count">{countPages(set)} 篇</span>
-              </a>
-            </li>
-          ))
+        sets.map((set) => (
+          <li>
+            <a href={set.href} aria-current={set.key === current.key ? 'true' : undefined}>
+              <span class="set-menu-label">{set.label}</span>
+              <span class="set-menu-count">{countPages(set)} 篇</span>
+            </a>
+          </li>
+        ))
       }
     </ul>
   </div>

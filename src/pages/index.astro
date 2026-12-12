@@ -24,15 +24,13 @@ const { Content } = await render(home);
 
     <section class="cards" aria-label="文档集">
       {
-        sets
-          .filter((set) => set.href)
-          .map((set) => (
-            <a class="card" href={set.href}>
-              <span class="card-label">{set.label}</span>
-              {set.index?.data.description && <span class="card-desc">{set.index.data.description}</span>}
-              <span class="card-count">{countPages(set)} 篇</span>
-            </a>
-          ))
+        sets.map((set) => (
+          <a class="card" href={set.href}>
+            <span class="card-label">{set.label}</span>
+            {set.index.data.description && <span class="card-desc">{set.index.data.description}</span>}
+            <span class="card-count">{countPages(set)} 篇</span>
+          </a>
+        ))
       }
     </section>
 
