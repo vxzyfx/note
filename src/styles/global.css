@@ -1,3 +1,5 @@
+@import 'temml/dist/Temml-Local.css';
+
 /* ==========================================================================
    设计令牌
    ========================================================================== */
@@ -733,6 +735,77 @@ a.sb-group-label:hover {
   color: var(--accent);
 }
 
+/* 代码标签页（```tabs 构建时生成） */
+.code-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.2rem 0.65rem 0 0.15rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-soft) 85%, transparent);
+}
+
+.code-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.code-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.code-tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.code-tab:hover {
+  color: var(--text);
+}
+
+.code-tab[aria-selected='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.code-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.code-tabs-panel:not(.is-active) {
+  display: none;
+}
+
+.code-tabs-panel .astro-code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.code-tabs-bar .code-copy {
+  flex-shrink: 0;
+}
+
 /* Shiki 双主题：浅色颜色由内联样式提供，深色切换到内联的 --shiki-dark 变量 */
 :root[data-theme='dark'] .prose .astro-code,
 :root[data-theme='dark'] .prose .astro-code span {
@@ -781,25 +854,42 @@ a.sb-group-label:hover {
   overflow-x: auto;
 }
 
-/* MathJax */
-.prose mjx-container[display='true'] {
-  margin: 1.1em 0 !important;
+/* Temml 输出的 MathML：块级公式居中，过宽时横向滚动 */
+.prose math.tml-display {
+  margin: 1.1em 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-.prose mjx-container:not([display]) svg {
-  display: inline !important;
-}
-
-.prose .echarts {
+/* 编译期生成的 Mermaid / ECharts 图表：同一张图渲染明暗两份，按主题切换 */
+.mermaid-figure,
+.echarts-figure {
   margin: 1.25em 0;
+  overflow-x: auto;
   text-align: center;
 }
 
-.prose .echarts svg {
+.mermaid-figure svg,
+.echarts-figure svg {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
+}
+
+.mermaid-figure .mermaid-theme-dark,
+.echarts-figure .echarts-theme-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .mermaid-figure .mermaid-theme-light,
+:root[data-theme='dark'] .echarts-figure .echarts-theme-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .mermaid-figure .mermaid-theme-dark,
+:root[data-theme='dark'] .echarts-figure .echarts-theme-dark {
+  display: block;
 }
 
 /* ==========================================================================
@@ -1249,6 +1339,18 @@ a.sb-group-label:hover {
   .code-copy,
   .heading-anchor {
     display: none !important;
+  }
+
+  [data-tabs] .code-tabs-bar {
+    display: none !important;
+  }
+
+  [data-tabs] .code-tabs-panel {
+    display: block !important;
+  }
+
+  .code-tabs {
+    break-inside: avoid;
   }
 
   .shell {

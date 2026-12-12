@@ -95,5 +95,146 @@ const { prev, next } = getPagination(set ? flattenDocSet(set) : [], entry.id);
       pre.before(block);
       block.append(bar, pre);
     }
+
+    setupTabs(prose);
+  }
+
+  /* ----------------------------- 代码标签页 ----------------------------- */
+
+  const TABS_STORAGE_PREFIX = 'note-tabs:';
+
+  interface TabGroup {
+    root: HTMLElement;
+    tabs: HTMLButtonElement[];
+    panels: HTMLElement[];
+    syncKey: string | null;
+  }
+
+  function readTabSelection(key: string): string | null {
+    try {
+      return localStorage.getItem(TABS_STORAGE_PREFIX + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeTabSelection(key: string, label: string): void {
+    try {
+      localStorage.setItem(TABS_STORAGE_PREFIX + key, label);
+    } catch {
+      /* 隐私模式下静默忽略 */
+    }
+  }
+
+  function tabLabel(tab: HTMLButtonElement): string {
+    return tab.dataset.tabLabel ?? tab.textContent?.trim() ?? '';
+  }
+
+  function activateTab(
+    group: TabGroup,
+    index: number,
+    groups: TabGroup[],
+    options: { focus?: boolean; sync?: boolean } = {},
+  ): void {
+    if (index < 0 || index >= group.tabs.length) return;
+
+    group.tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+
+    group.panels.forEach((panel, panelIndex) => {
+      panel.classList.toggle('is-active', panelIndex === index);
+    });
+
+    if (options.focus) group.tabs[index].focus();
+
+    if (options.sync !== false && group.syncKey) {
+      const label = tabLabel(group.tabs[index]);
+      writeTabSelection(group.syncKey, label);
+      for (const other of groups) {
+        if (other === group || other.syncKey !== group.syncKey) continue;
+        const otherIndex = other.tabs.findIndex((tab) => tabLabel(tab) === label);
+        if (otherIndex !== -1) activateTab(other, otherIndex, groups, { sync: false });
+      }
+    }
+  }
+
+  function restoreTabGroup(group: TabGroup, groups: TabGroup[]): void {
+    if (!group.syncKey) return;
+    const label = readTabSelection(group.syncKey);
+    if (!label) return;
+    const index = group.tabs.findIndex((tab) => tabLabel(tab) === label);
+    if (index !== -1) activateTab(group, index, groups, { sync: false });
+  }
+
+  function addTabCopyButton(group: TabGroup): void {
+    const bar = group.root.querySelector<HTMLElement>('.code-tabs-bar');
+    if (!bar || bar.querySelector('.code-copy')) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy code-tabs-copy';
+    button.textContent = '复制';
+    button.setAttribute('aria-label', '复制当前标签页的代码');
+
+    button.addEventListener('click', async () => {
+      const activeIndex = group.tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+      const pre = group.panels[activeIndex]?.querySelector('pre');
+      if (!pre) return;
+
+      try {
+        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+        button.textContent = '已复制';
+      } catch {
+        button.textContent = '复制失败';
+      }
+      setTimeout(() => {
+        button.textContent = '复制';
+      }, 1500);
+    });
+
+    bar.append(button);
+  }
+
+  function bindTabGroup(group: TabGroup, groups: TabGroup[]): void {
+    group.tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        activateTab(group, index, groups);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        const count = group.tabs.length;
+        let next: number | null = null;
+
+        if (event.key === 'ArrowRight') next = (index + 1) % count;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + count) % count;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = count - 1;
+
+        if (next === null) return;
+        event.preventDefault();
+        activateTab(group, next, groups, { focus: true });
+      });
+    });
+  }
+
+  function setupTabs(prose: HTMLElement): void {
+    const groups: TabGroup[] = Array.from(prose.querySelectorAll<HTMLElement>('[data-tabs]')).map(
+      (root) => ({
+        root,
+        tabs: Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]')),
+        panels: Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]')),
+        syncKey: root.dataset.syncKey || null,
+      }),
+    );
+
+    for (const group of groups) {
+      restoreTabGroup(group, groups);
+      bindTabGroup(group, groups);
+      addTabCopyButton(group);
+    }
   }
 </script>
