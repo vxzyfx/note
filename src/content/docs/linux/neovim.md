@@ -78,7 +78,7 @@ Neovim 中最基本的内容单元，它代表文件的内存副本. 实际上�
 |`backupcopy` `bkc`|global or buffer|string|auto|用于控制当备份文件创建时，是以复制方式还是重命名方式处理原始文件|
 |`backupdir` `bdir`|global|string|.,$XDG_STATE_HOME/nvim/backup//|备份文件的保存目录|
 |`backupext` `bex`|global|string|~|备份文件的后缀|
-|`backupskip` `bsk`|global|string|$TMPDIR/\*,$TMP/\*,$TEMP/\*|哪些文件不进行备份|
+|`backupskip` `bsk`|global|string|`$TMPDIR/\*,$TMP/\*,$TEMP/\*`|哪些文件不进行备份|
 |`belloff` `bo`|global|string|all|禁用各种“响铃”行为|
 |`binary` `bin`|buffer|boolean|off|以“二进制安全”的方式打开、保存文件，避免 Vim 默认的“文本格式处理”|
 |`bomb`|buffer|boolean|off|控制在保存 UTF-8/UTF-16 文件时，是否在文件开头添加 BOM 字节序标记|
