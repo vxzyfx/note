@@ -377,4 +377,4 @@ int main() {
 ## 相关
 
 - [C++ 目录](../cpp)：在 C 的基础上扩展的面向对象语言，标准库、STL 和并发笔记在那里。
-- [C/C++ 开发工具](../cpp/tools)：gcc、make、cmake、gdb，C 和 C++ 通用。
+- [工具集](../../tools)：gcc、make、cmake、gdb，C 和 C++ 通用。

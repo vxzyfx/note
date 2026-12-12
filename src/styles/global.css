@@ -476,7 +476,7 @@ a.sb-group-label:hover {
   font-weight: 600;
 }
 
-/* 子目录分组（例如 programming/rust、programming/cpp/tools）：比文档集标题弱一级 */
+/* 子目录分组（例如 programming/rust）：比文档集标题弱一级 */
 .sb-group-row {
   font-weight: 500;
   color: var(--text-2);

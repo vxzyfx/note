@@ -5,7 +5,7 @@ label: "C++"
 order: 200
 ---
 
-C 语言的笔记见 [C 语言](../c)；gcc、make、cmake、gdb 等开发工具 C 和 C++ 通用，见 [开发工具](tools)。
+C 语言的笔记见 [C 语言](../c)；gcc、make、cmake、gdb 等开发工具 C 和 C++ 通用，见 [工具集](../../tools)。
 
 1. [C++基础语法](basic)
 2. [C++类](class)

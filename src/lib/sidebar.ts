@@ -99,7 +99,7 @@ export function buildDocSets(docs: DocEntry[]): DocSet[] {
     );
 }
 
-/** 找到某个页面所属的文档集（页面 id 形如 programming、programming/rust、programming/cpp/tools/gcc） */
+/** 找到某个页面所属的文档集（页面 id 形如 programming、programming/rust、programming/rust/basic） */
 export function findDocSet(sets: DocSet[], pageId: string): DocSet | undefined {
   return sets.find((set) => pageId === set.key || pageId.startsWith(`${set.key}/`));
 }
