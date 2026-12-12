@@ -1501,12 +1501,12 @@ ss -s
 
 ## 参考资料
 
-1. [ip(8) Linux man page](https://man7.org/linux/man-pages/man8/ip.8.html)（访问日期：2026-05-31）
-1. [ip-route(8) Linux man page](https://man7.org/linux/man-pages/man8/ip-route.8.html)（访问日期：2026-05-31）
-1. [ss(8) Linux man page](https://man7.org/linux/man-pages/man8/ss.8.html)（访问日期：2026-05-31）
-1. [systemd-resolved.service(8)](https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html)（访问日期：2026-05-31）
-1. [Netplan documentation](https://netplan.readthedocs.io/en/stable/)（访问日期：2026-05-31）
-1. [NetworkManager nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html)（访问日期：2026-05-31）
+1. [ip(8) Linux man page](https://man7.org/linux/man-pages/man8/ip.8.html)
+1. [ip-route(8) Linux man page](https://man7.org/linux/man-pages/man8/ip-route.8.html)
+1. [ss(8) Linux man page](https://man7.org/linux/man-pages/man8/ss.8.html)
+1. [systemd-resolved.service(8)](https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html)
+1. [Netplan documentation](https://netplan.readthedocs.io/en/stable/)
+1. [NetworkManager nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html)
 
 ### 查看网络命名空间中的套接字
 

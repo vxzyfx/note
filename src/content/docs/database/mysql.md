@@ -878,7 +878,7 @@ INSERT INTO view_1(name, salary) VALUES ('view1', 10);
 
 ## 参考资料
 
-1. [MySQL 8.4 Reference Manual, Installing MySQL on Linux Using the MySQL APT Repository](https://dev.mysql.com/doc/refman/8.4/en/linux-installation-apt-repo.html)（访问日期：2026-05-31）
-2. [MySQL 8.4 Reference Manual, Installing MySQL on Linux Using the MySQL Yum Repository](https://dev.mysql.com/doc/refman/8.4/en/linux-installation-yum-repo.html)（访问日期：2026-05-31）
-3. [MySQL 8.4 Reference Manual, How to Reset the Root Password](https://dev.mysql.com/doc/refman/8.4/en/resetting-permissions.html)（访问日期：2026-05-31）
-4. [MySQL 8.4 Reference Manual, Assigning Account Passwords](https://dev.mysql.com/doc/refman/8.4/en/assigning-passwords.html)（访问日期：2026-05-31）
+1. [MySQL 8.4 Reference Manual, Installing MySQL on Linux Using the MySQL APT Repository](https://dev.mysql.com/doc/refman/8.4/en/linux-installation-apt-repo.html)
+2. [MySQL 8.4 Reference Manual, Installing MySQL on Linux Using the MySQL Yum Repository](https://dev.mysql.com/doc/refman/8.4/en/linux-installation-yum-repo.html)
+3. [MySQL 8.4 Reference Manual, How to Reset the Root Password](https://dev.mysql.com/doc/refman/8.4/en/resetting-permissions.html)
+4. [MySQL 8.4 Reference Manual, Assigning Account Passwords](https://dev.mysql.com/doc/refman/8.4/en/assigning-passwords.html)

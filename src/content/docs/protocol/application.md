@@ -1541,6 +1541,6 @@ LDAP 常用于集中式身份验证系统，管理用户的登录和访问权限
 
 ## 参考资料
 
-1. [RFC 959: File Transfer Protocol](https://datatracker.ietf.org/doc/html/rfc959)（访问日期：2026-05-31）
-2. [RFC 1579: Firewall-Friendly FTP](https://datatracker.ietf.org/doc/html/rfc1579)（访问日期：2026-05-31）
-3. [RFC 8314: Cleartext Considered Obsolete](https://datatracker.ietf.org/doc/html/rfc8314)（访问日期：2026-05-31）
+1. [RFC 959: File Transfer Protocol](https://datatracker.ietf.org/doc/html/rfc959)
+2. [RFC 1579: Firewall-Friendly FTP](https://datatracker.ietf.org/doc/html/rfc1579)
+3. [RFC 8314: Cleartext Considered Obsolete](https://datatracker.ietf.org/doc/html/rfc8314)

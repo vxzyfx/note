@@ -1237,14 +1237,14 @@ EOF
 
 ## 参考资料
 
-1. [Kubernetes production environment](https://kubernetes.io/docs/setup/production-environment/)（访问日期：2026-05-31）
-1. [Kubernetes command-line tools reference](https://kubernetes.io/docs/reference/command-line-tools-reference/)（访问日期：2026-05-31）
-1. [Kubernetes component config API](https://kubernetes.io/docs/reference/config-api/)（访问日期：2026-05-31）
-1. [Kubernetes container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)（访问日期：2026-05-31）
-1. [Kubelet configuration v1beta1](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/)（访问日期：2026-05-31）
-1. [Kube-proxy configuration v1alpha1](https://kubernetes.io/docs/reference/config-api/kube-proxy-config.v1alpha1/)（访问日期：2026-05-31）
-1. [Kubernetes v1.32 release notes](https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/)（访问日期：2026-05-31）
-1. [containerd releases](https://github.com/containerd/containerd/releases)（访问日期：2026-05-31）
-1. [Open Containers runc releases](https://github.com/opencontainers/runc/releases)（访问日期：2026-05-31）
-1. [CNI plugins releases](https://github.com/containernetworking/plugins/releases)（访问日期：2026-05-31）
-1. [etcd releases](https://github.com/etcd-io/etcd/releases)（访问日期：2026-05-31）
+1. [Kubernetes production environment](https://kubernetes.io/docs/setup/production-environment/)
+1. [Kubernetes command-line tools reference](https://kubernetes.io/docs/reference/command-line-tools-reference/)
+1. [Kubernetes component config API](https://kubernetes.io/docs/reference/config-api/)
+1. [Kubernetes container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
+1. [Kubelet configuration v1beta1](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/)
+1. [Kube-proxy configuration v1alpha1](https://kubernetes.io/docs/reference/config-api/kube-proxy-config.v1alpha1/)
+1. [Kubernetes v1.32 release notes](https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/)
+1. [containerd releases](https://github.com/containerd/containerd/releases)
+1. [Open Containers runc releases](https://github.com/opencontainers/runc/releases)
+1. [CNI plugins releases](https://github.com/containernetworking/plugins/releases)
+1. [etcd releases](https://github.com/etcd-io/etcd/releases)

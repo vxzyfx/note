@@ -55,4 +55,4 @@ SHA-3 采用了 Keccak 算法的海绵构造，它的工作原理包括以下几
 
 ## 参考资料
 
-1. [NIST FIPS 202: SHA-3 Standard](https://csrc.nist.gov/publications/detail/fips/202/final)（访问日期：2026-05-31）
+1. [NIST FIPS 202: SHA-3 Standard](https://csrc.nist.gov/publications/detail/fips/202/final)

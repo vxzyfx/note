@@ -843,7 +843,7 @@ sudo firewall-cmd --set-default-zone=public
 
 ## 参考资料
 
-1. [Netfilter documentation](https://www.netfilter.org/documentation/)（访问日期：2026-05-31）
-1. [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page)（访问日期：2026-05-31）
-1. [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html)（访问日期：2026-05-31）
-1. [firewalld documentation](https://firewalld.org/documentation/)（访问日期：2026-05-31）
+1. [Netfilter documentation](https://www.netfilter.org/documentation/)
+1. [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page)
+1. [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html)
+1. [firewalld documentation](https://firewalld.org/documentation/)

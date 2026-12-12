@@ -592,9 +592,9 @@ sudo aa-status
 
 ## 参考资料
 
-1. [Linux file attributes manual page](https://man7.org/linux/man-pages/man1/chattr.1.html)（访问日期：2026-05-31）
-2. [chmod(1) - Linux manual page](https://man7.org/linux/man-pages/man1/chmod.1.html)（访问日期：2026-05-31）
-3. [setfacl(1) - Linux manual page](https://man7.org/linux/man-pages/man1/setfacl.1.html)（访问日期：2026-05-31）
-4. [selinux(8) - Linux manual page](https://man7.org/linux/man-pages/man8/selinux.8.html)（访问日期：2026-05-31）
-5. [AppArmor documentation](https://apparmor.net/)（访问日期：2026-05-31）
-6. [apparmor.d(5)](https://apparmor.net/man/master/apparmor.d/)（访问日期：2026-05-31）
+1. [Linux file attributes manual page](https://man7.org/linux/man-pages/man1/chattr.1.html)
+2. [chmod(1) - Linux manual page](https://man7.org/linux/man-pages/man1/chmod.1.html)
+3. [setfacl(1) - Linux manual page](https://man7.org/linux/man-pages/man1/setfacl.1.html)
+4. [selinux(8) - Linux manual page](https://man7.org/linux/man-pages/man8/selinux.8.html)
+5. [AppArmor documentation](https://apparmor.net/)
+6. [apparmor.d(5)](https://apparmor.net/man/master/apparmor.d/)

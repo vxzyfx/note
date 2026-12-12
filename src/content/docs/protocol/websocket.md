@@ -102,4 +102,4 @@ const DECODED = Uint8Array.from(ENCODED, (elt, i) => elt ^ MASK[i % 4]);
 
 ## 参考资料
 
-1. [RFC 6455: The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)（访问日期：2026-05-31）
+1. [RFC 6455: The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)

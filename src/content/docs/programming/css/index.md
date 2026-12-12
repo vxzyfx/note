@@ -461,7 +461,7 @@ CSS 的计算中, 最后每一个元素的每一个 CSS 属性都会有值
 
 ## 参考资料
 
-1. [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)（访问日期：2026-05-31）
-2. [MDN CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors)（访问日期：2026-05-31）
-3. [MDN CSS pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)（访问日期：2026-05-31）
-4. [MDN CSS pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)（访问日期：2026-05-31）
+1. [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
+2. [MDN CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors)
+3. [MDN CSS pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
+4. [MDN CSS pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)

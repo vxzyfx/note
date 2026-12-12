@@ -39,7 +39,7 @@ order: 100
 
 ## 参考资料
 
-1. [proc(5) - Linux manual page](https://man7.org/linux/man-pages/man5/proc.5.html)（访问日期：2026-05-31）
-2. [systemd.timer(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)（访问日期：2026-05-31）
-3. [crontab(1) - Linux manual page](https://man7.org/linux/man-pages/man1/crontab.1.html)（访问日期：2026-05-31）
-4. [ss(8) - Linux manual page](https://man7.org/linux/man-pages/man8/ss.8.html)（访问日期：2026-05-31）
+1. [proc(5) - Linux manual page](https://man7.org/linux/man-pages/man5/proc.5.html)
+2. [systemd.timer(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)
+3. [crontab(1) - Linux manual page](https://man7.org/linux/man-pages/man1/crontab.1.html)
+4. [ss(8) - Linux manual page](https://man7.org/linux/man-pages/man8/ss.8.html)

@@ -273,7 +273,7 @@ PPTP（Point-to-Point Tunneling Protocol）是一种用于承载 PPP 的隧道�
 
 ## 参考资料
 
-1. [RFC 4301: Security Architecture for the internet Protocol](https://datatracker.ietf.org/doc/html/rfc4301)（访问日期：2026-05-31）
-2. [RFC 4303: IP Encapsulating Security Payload (ESP)](https://datatracker.ietf.org/doc/html/rfc4303)（访问日期：2026-05-31）
-3. [RFC 2637: Point-to-Point Tunneling Protocol (PPTP)](https://datatracker.ietf.org/doc/html/rfc2637)（访问日期：2026-05-31）
-4. [RFC 3078: Microsoft Point-To-Point Encryption (MPPE) Protocol](https://datatracker.ietf.org/doc/html/rfc3078)（访问日期：2026-05-31）
+1. [RFC 4301: Security Architecture for the internet Protocol](https://datatracker.ietf.org/doc/html/rfc4301)
+2. [RFC 4303: IP Encapsulating Security Payload (ESP)](https://datatracker.ietf.org/doc/html/rfc4303)
+3. [RFC 2637: Point-to-Point Tunneling Protocol (PPTP)](https://datatracker.ietf.org/doc/html/rfc2637)
+4. [RFC 3078: Microsoft Point-To-Point Encryption (MPPE) Protocol](https://datatracker.ietf.org/doc/html/rfc3078)

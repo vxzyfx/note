@@ -297,5 +297,5 @@ iperf3 -c 192.168.1.1 -p 5001 -i 1 -f m -P 4 -w 128k -t 10 -l 1000 -R # 连接19
 
 ## 参考资料
 
-1. [tcpdump man page](https://www.tcpdump.org/manpages/tcpdump.1.html)（访问日期：2026-05-31）
-1. [iperf3 manual page](https://software.es.net/iperf/invoking.html)（访问日期：2026-05-31）
+1. [tcpdump man page](https://www.tcpdump.org/manpages/tcpdump.1.html)
+1. [iperf3 manual page](https://software.es.net/iperf/invoking.html)

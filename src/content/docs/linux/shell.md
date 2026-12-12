@@ -612,5 +612,5 @@ echo -e "Alice\nBob\nCharlie" | ./script.sh
 
 ## 参考资料
 
-1. [Bash Reference Manual](https://man7.org/linux/man-pages/man1/bash.1.html)（访问日期：2026-05-31）
-1. [env invocation](https://man7.org/linux/man-pages/man1/env.1.html)（访问日期：2026-05-31）
+1. [Bash Reference Manual](https://man7.org/linux/man-pages/man1/bash.1.html)
+1. [env invocation](https://man7.org/linux/man-pages/man1/env.1.html)

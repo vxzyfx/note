@@ -128,5 +128,5 @@ int main() {
 
 ## 参考资料
 
-1. [RFC 1952: GZIP File Format Specification](https://datatracker.ietf.org/doc/html/rfc1952)（访问日期：2026-05-31）
-2. [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446)（访问日期：2026-05-31）
+1. [RFC 1952: GZIP File Format Specification](https://datatracker.ietf.org/doc/html/rfc1952)
+2. [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446)

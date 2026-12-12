@@ -293,5 +293,5 @@ int main(int argc, char *argv[]) {
 
 ## 参考资料
 
-1. [RFC 1321: The MD5 Message-Digest Algorithm](https://datatracker.ietf.org/doc/html/rfc1321)（访问日期：2026-05-31）
-2. [RFC 6151: Updated Security Considerations for MD5](https://datatracker.ietf.org/doc/html/rfc6151)（访问日期：2026-05-31）
+1. [RFC 1321: The MD5 Message-Digest Algorithm](https://datatracker.ietf.org/doc/html/rfc1321)
+2. [RFC 6151: Updated Security Considerations for MD5](https://datatracker.ietf.org/doc/html/rfc6151)

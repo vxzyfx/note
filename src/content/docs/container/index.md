@@ -36,9 +36,9 @@ order: 2400
 
 ## 参考资料
 
-1. [Docker Docs: What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)（访问日期：2026-05-31）
-2. [Docker Docs: Images](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)（访问日期：2026-05-31）
-3. [Docker Docs: Docker security](https://docs.docker.com/engine/security/)（访问日期：2026-05-31）
-4. [Open Container Initiative Specifications](https://opencontainers.org/release-notices/overview/)（访问日期：2026-05-31）
-5. [OCI Runtime Specification](https://github.com/opencontainers/runtime-spec)（访问日期：2026-05-31）
-6. [containerd Getting Started](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)（访问日期：2026-05-31）
+1. [Docker Docs: What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
+2. [Docker Docs: Images](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
+3. [Docker Docs: Docker security](https://docs.docker.com/engine/security/)
+4. [Open Container Initiative Specifications](https://opencontainers.org/release-notices/overview/)
+5. [OCI Runtime Specification](https://github.com/opencontainers/runtime-spec)
+6. [containerd Getting Started](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)

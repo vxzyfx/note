@@ -36,6 +36,6 @@ ANSI X.923 填充把除最后一个填充字节外的内容置为 `00`，最后�
 
 ## 参考资料
 
-1. [RFC 5652: Cryptographic Message Syntax](https://datatracker.ietf.org/doc/html/rfc5652)（访问日期：2026-05-31）
-2. [NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation](https://csrc.nist.gov/publications/detail/sp/800-38a/final)（访问日期：2026-05-31）
-3. [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)（访问日期：2026-05-31）
+1. [RFC 5652: Cryptographic Message Syntax](https://datatracker.ietf.org/doc/html/rfc5652)
+2. [NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation](https://csrc.nist.gov/publications/detail/sp/800-38a/final)
+3. [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)

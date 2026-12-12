@@ -171,8 +171,8 @@ sudo systemctl start xrdp
 
 ## 参考资料
 
-1. [Arch Linux Installation guide](https://wiki.archlinux.org/title/Installation_guide)（访问日期：2026-05-31）
-2. [systemctl - systemd manual](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)（访问日期：2026-05-31）
-3. [ufw(8) - Ubuntu manpage](https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html)（访问日期：2026-05-31）
-4. [Google Linux Software Repositories](https://www.google.com/linuxrepositories/)（访问日期：2026-05-31）
-5. [Debian apt-key(8)](https://manpages.debian.org/bookworm/apt/apt-key.8.en.html)（访问日期：2026-05-31）
+1. [Arch Linux Installation guide](https://wiki.archlinux.org/title/Installation_guide)
+2. [systemctl - systemd manual](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
+3. [ufw(8) - Ubuntu manpage](https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html)
+4. [Google Linux Software Repositories](https://www.google.com/linuxrepositories/)
+5. [Debian apt-key(8)](https://manpages.debian.org/bookworm/apt/apt-key.8.en.html)

@@ -613,7 +613,7 @@ last-modified: Wed, 22 Jul 2021 19:15:56 GMT
 
 ## 参考资料
 
-1. [RFC 9110: HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110)（访问日期：2026-05-31）
-2. [RFC 9114: HTTP/3](https://datatracker.ietf.org/doc/html/rfc9114)（访问日期：2026-05-31）
-3. [RFC 9001: Using TLS to Secure QUIC](https://datatracker.ietf.org/doc/html/rfc9001)（访问日期：2026-05-31）
-4. [RFC 9460: Service Binding and Parameter Specification via the DNS](https://datatracker.ietf.org/doc/html/rfc9460)（访问日期：2026-05-31）
+1. [RFC 9110: HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110)
+2. [RFC 9114: HTTP/3](https://datatracker.ietf.org/doc/html/rfc9114)
+3. [RFC 9001: Using TLS to Secure QUIC](https://datatracker.ietf.org/doc/html/rfc9001)
+4. [RFC 9460: Service Binding and Parameter Specification via the DNS](https://datatracker.ietf.org/doc/html/rfc9460)

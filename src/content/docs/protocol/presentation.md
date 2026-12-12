@@ -1556,9 +1556,9 @@ LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAMIBAwMBIgACEQED
 
 ## 参考资料
 
-1. [IANA TLS Cipher Suite Registry](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml)（访问日期：2026-05-31）
-2. [RFC 6176: Prohibiting Secure Sockets Layer (SSL) Version 2.0](https://datatracker.ietf.org/doc/html/rfc6176)（访问日期：2026-05-31）
-3. [RFC 7568: Deprecating Secure Sockets Layer Version 3.0](https://datatracker.ietf.org/doc/html/rfc7568)（访问日期：2026-05-31）
-4. [RFC 8996: Deprecating TLS 1.0 and TLS 1.1](https://datatracker.ietf.org/doc/html/rfc8996)（访问日期：2026-05-31）
-5. [RFC 5246: The Transport Layer Security (TLS) Protocol Version 1.2](https://datatracker.ietf.org/doc/html/rfc5246)（访问日期：2026-05-31）
-6. [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446)（访问日期：2026-05-31）
+1. [IANA TLS Cipher Suite Registry](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml)
+2. [RFC 6176: Prohibiting Secure Sockets Layer (SSL) Version 2.0](https://datatracker.ietf.org/doc/html/rfc6176)
+3. [RFC 7568: Deprecating Secure Sockets Layer Version 3.0](https://datatracker.ietf.org/doc/html/rfc7568)
+4. [RFC 8996: Deprecating TLS 1.0 and TLS 1.1](https://datatracker.ietf.org/doc/html/rfc8996)
+5. [RFC 5246: The Transport Layer Security (TLS) Protocol Version 1.2](https://datatracker.ietf.org/doc/html/rfc5246)
+6. [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446)

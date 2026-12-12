@@ -75,4 +75,4 @@ ECC（椭圆曲线加密）中的密钥长度通常是指椭圆曲线的阶的�
 
 ## 参考资料
 
-1. [NIST SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final)（访问日期：2026-05-31）
+1. [NIST SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final)

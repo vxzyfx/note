@@ -175,8 +175,8 @@ openssl req -x509 -new -noenc -key server.key -sha256 -days 365 -CA ca.crt -CAke
 
 ## 参考资料
 
-1. [openssl-req(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-req/)（访问日期：2026-05-31）
-2. [openssl-x509(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-x509/)（访问日期：2026-05-31）
-3. [x509v3_config(5) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man5/x509v3_config/)（访问日期：2026-05-31）
-4. [openssl-genrsa(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-genrsa/)（访问日期：2026-05-31）
-5. [OpenSSL EC parameter command - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-ecparam/)（访问日期：2026-05-31）
+1. [openssl-req(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-req/)
+2. [openssl-x509(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-x509/)
+3. [x509v3_config(5) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man5/x509v3_config/)
+4. [openssl-genrsa(1) - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-genrsa/)
+5. [OpenSSL EC parameter command - OpenSSL 3.0 Documentation](https://docs.openssl.org/3.0/man1/openssl-ecparam/)

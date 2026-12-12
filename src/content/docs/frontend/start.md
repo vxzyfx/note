@@ -372,8 +372,8 @@ Tailwind CSS 是一个实用类优先的 CSS 框架，通过类名组合样式�
 
 ## 参考资料
 
-1. [Getting Started with ESLint](https://eslint.org/docs/latest/use/getting-started)（访问日期：2026-05-31）
-2. [Get started | Husky](https://typicode.github.io/husky/get-started.html)（访问日期：2026-05-31）
-3. [Getting started | stylelint](https://stylelint.io/user-guide/get-started)（访问日期：2026-05-31）
-4. [Install - Prettier](https://prettier.io/docs/install)（访问日期：2026-05-31）
-5. [Installing Tailwind CSS](https://tailwindcss.com/docs)（访问日期：2026-05-31）
+1. [Getting Started with ESLint](https://eslint.org/docs/latest/use/getting-started)
+2. [Get started | Husky](https://typicode.github.io/husky/get-started.html)
+3. [Getting started | stylelint](https://stylelint.io/user-guide/get-started)
+4. [Install - Prettier](https://prettier.io/docs/install)
+5. [Installing Tailwind CSS](https://tailwindcss.com/docs)

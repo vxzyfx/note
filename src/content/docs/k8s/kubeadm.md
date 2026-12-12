@@ -190,9 +190,9 @@ sudo kubeadm init --config=kubeadm.yaml
 
 ## 参考资料
 
-1. [Installing kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)（访问日期：2026-05-31）
-2. [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)（访问日期：2026-05-31）
-3. [kubeadm init reference](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/)（访问日期：2026-05-31）
-4. [Kubernetes Nodes documentation](https://kubernetes.io/docs/concepts/architecture/nodes/)（访问日期：2026-05-31）
-5. [containerd Getting started](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)（访问日期：2026-05-31）
-6. [Open Container Initiative runc releases](https://github.com/opencontainers/runc/releases)（访问日期：2026-05-31）
+1. [Installing kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+2. [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
+3. [kubeadm init reference](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/)
+4. [Kubernetes Nodes documentation](https://kubernetes.io/docs/concepts/architecture/nodes/)
+5. [containerd Getting started](https://github.com/containerd/containerd/blob/main/docs/getting-started.md)
+6. [Open Container Initiative runc releases](https://github.com/opencontainers/runc/releases)

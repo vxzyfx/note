@@ -2743,9 +2743,9 @@ sudo systemctl isolate graphical.target
 
 ## 参考资料
 
-1. [systemd manual pages](https://www.freedesktop.org/software/systemd/man/latest/)（访问日期：2026-05-31）
-1. [systemctl(1)](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)（访问日期：2026-05-31）
-1. [systemd.unit(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html)（访问日期：2026-05-31）
-1. [systemd.service(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)（访问日期：2026-05-31）
-1. [systemd.network(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html)（访问日期：2026-05-31）
-1. [bootctl(1)](https://www.freedesktop.org/software/systemd/man/latest/bootctl.html)（访问日期：2026-05-31）
+1. [systemd manual pages](https://www.freedesktop.org/software/systemd/man/latest/)
+1. [systemctl(1)](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
+1. [systemd.unit(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html)
+1. [systemd.service(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)
+1. [systemd.network(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html)
+1. [bootctl(1)](https://www.freedesktop.org/software/systemd/man/latest/bootctl.html)

@@ -2319,6 +2319,6 @@ RARP 报文格式与 ARP 报文类似，包含以下字段：
 
 ## 参考资料
 
-1. [RFC 8200: internet Protocol, Version 6 (IPv6) Specification](https://datatracker.ietf.org/doc/html/rfc8200)（访问日期：2026-05-31）
-2. [RFC 4301: Security Architecture for the internet Protocol](https://datatracker.ietf.org/doc/html/rfc4301)（访问日期：2026-05-31）
-3. [RFC 9260: Stream Control Transmission Protocol](https://datatracker.ietf.org/doc/html/rfc9260)（访问日期：2026-05-31）
+1. [RFC 8200: internet Protocol, Version 6 (IPv6) Specification](https://datatracker.ietf.org/doc/html/rfc8200)
+2. [RFC 4301: Security Architecture for the internet Protocol](https://datatracker.ietf.org/doc/html/rfc4301)
+3. [RFC 9260: Stream Control Transmission Protocol](https://datatracker.ietf.org/doc/html/rfc9260)

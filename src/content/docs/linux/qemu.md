@@ -152,7 +152,7 @@ x86_64 架构下, `0x100200`
 
 ## 参考资料
 
-1. [QEMU System Emulation documentation](https://www.qemu.org/docs/master/system/)（访问日期：2026-05-31）
-1. [Linux kernel documentation](https://docs.kernel.org/)（访问日期：2026-05-31）
-1. [exports(5) Linux man page](https://man7.org/linux/man-pages/man5/exports.5.html)（访问日期：2026-05-31）
-1. [ip-link(8) Linux man page](https://man7.org/linux/man-pages/man8/ip-link.8.html)（访问日期：2026-05-31）
+1. [QEMU System Emulation documentation](https://www.qemu.org/docs/master/system/)
+1. [Linux kernel documentation](https://docs.kernel.org/)
+1. [exports(5) Linux man page](https://man7.org/linux/man-pages/man5/exports.5.html)
+1. [ip-link(8) Linux man page](https://man7.org/linux/man-pages/man8/ip-link.8.html)

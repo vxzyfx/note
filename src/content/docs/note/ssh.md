@@ -58,6 +58,6 @@ ssh -D 127.0.0.1:1080 user@HostB
 
 ## 参考资料
 
-1. [ssh(1) - OpenBSD manual pages](https://man.openbsd.org/ssh.1)（访问日期：2026-05-31）
-2. [sshd_config(5) - OpenBSD manual pages](https://man.openbsd.org/sshd_config)（访问日期：2026-05-31）
-3. [ssh_config(5) - OpenBSD manual pages](https://man.openbsd.org/ssh_config)（访问日期：2026-05-31）
+1. [ssh(1) - OpenBSD manual pages](https://man.openbsd.org/ssh.1)
+2. [sshd_config(5) - OpenBSD manual pages](https://man.openbsd.org/sshd_config)
+3. [ssh_config(5) - OpenBSD manual pages](https://man.openbsd.org/ssh_config)

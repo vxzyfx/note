@@ -208,7 +208,7 @@ U-Boot（Universal Boot Loader，通用引导加载程序）是一款开源、�
 
 ## 参考资料
 
-1. [GNU GRUB Manual](https://git.savannah.gnu.org/cgit/grub.git/tree/docs/grub.texi)（访问日期：2026-05-31）
-1. [systemd-boot](https://www.freedesktop.org/software/systemd/man/latest/systemd-boot.html)（访问日期：2026-05-31）
-1. [bootctl](https://www.freedesktop.org/software/systemd/man/latest/bootctl.html)（访问日期：2026-05-31）
-1. [U-Boot documentation](https://docs.u-boot.org/en/latest/)（访问日期：2026-05-31）
+1. [GNU GRUB Manual](https://git.savannah.gnu.org/cgit/grub.git/tree/docs/grub.texi)
+1. [systemd-boot](https://www.freedesktop.org/software/systemd/man/latest/systemd-boot.html)
+1. [bootctl](https://www.freedesktop.org/software/systemd/man/latest/bootctl.html)
+1. [U-Boot documentation](https://docs.u-boot.org/en/latest/)

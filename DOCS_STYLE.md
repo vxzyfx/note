@@ -84,22 +84,22 @@
 3. 页面尾部可放一个独立的 `## 参考资料` 区块，只列本文实际用到的来源。
 4. 来源优先级固定为 `official docs`，`man pages`，`upstream project docs`，最后才是 `reputable secondary references`，而且只有在前面三类不够用时才考虑。
 5. 安全、版本、兼容性、默认值、弃用状态、权限边界这类说法，正文必须有权威来源。没有权威来源就写 `待核验`，不要猜。
-6. 版本稳定且会变化的网页，引用时要保留访问日期。
+6. 参考资料只写标题和链接，不附加访问日期。
 
 参考资料页面格式示例：
 
 ```md
 ## 参考资料
 
-1. [systemd.unit(5)](https://man.archlinux.org/man/systemd.unit.5)（访问日期：2026-05-31）
-2. [Kubernetes Nodes and swap memory](https://kubernetes.io/docs/concepts/architecture/nodes/#swap-memory)（访问日期：2026-05-31）
-3. [Neovim API](https://neovim.io/doc/user/api.html)（访问日期：2026-05-31）
+1. [systemd.unit(5)](https://man.archlinux.org/man/systemd.unit.5)
+2. [Kubernetes Nodes and swap memory](https://kubernetes.io/docs/concepts/architecture/nodes/#swap-memory)
+3. [Neovim API](https://neovim.io/doc/user/api.html)
 ```
 
 ## 版本与时间
 
 1. 如果文档讲的是特定版本，就直接写清楚适用版本，例如 `适用版本：v1.30`、`Ubuntu 24.04`、`systemd 255`。
-2. 如果引用的是当前稳定版官方文档，就写访问日期，避免把会变化的网页当成固定事实。
+2. 如果引用的是当前稳定版官方文档，注意内容会随版本变化，正文以核对时的版本为准，不要把会变化的网页当成固定事实。
 3. 版本信息来自文档本身时，正文以该版本为准，不要偷偷换成别的版本。
 4. 如果版本信息和权威来源对不上，先标 `待核验`。
 
@@ -133,6 +133,6 @@
 ```md
 ## 参考资料
 
-1. [来源 1](https://example.com)（访问日期：2026-05-31）
-2. [来源 2](https://example.org)（访问日期：2026-05-31）
+1. [来源 1](https://example.com)
+2. [来源 2](https://example.org)
 ```

@@ -67,6 +67,6 @@ API 是部分是指通过 API 操作 Kubernetes 集群的工具，如常见的 k
 
 ## 参考资料
 
-1. [Kubernetes Overview](https://kubernetes.io/docs/concepts/overview/)（访问日期：2026-05-31）
-1. [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)（访问日期：2026-05-31）
-1. [Container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)（访问日期：2026-05-31）
+1. [Kubernetes Overview](https://kubernetes.io/docs/concepts/overview/)
+1. [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)
+1. [Container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
