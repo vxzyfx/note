@@ -34,8 +34,10 @@ const { Content } = await render(home);
       }
     </section>
 
-    <div class="prose home-note">
-      <Content />
-    </div>
+    {home.body?.trim() && (
+      <div class="prose home-note">
+        <Content />
+      </div>
+    )}
   </div>
 </BaseLayout>
