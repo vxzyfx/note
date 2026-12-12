@@ -2,7 +2,7 @@
 title: Kotlin 目录
 description: 收录 Kotlin 基础、并发、标准库以及 Maven 和 Gradle 构建工具笔记。
 label: "Kotlin"
-order: 500
+order: 600
 ---
 
 1. [Kotlin 基础](basic)

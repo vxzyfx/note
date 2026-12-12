@@ -1,7 +1,7 @@
 ---
 title: erlang语言
 label: "Erlang"
-order: 1400
+order: 1500
 ---
 
 ## 介绍

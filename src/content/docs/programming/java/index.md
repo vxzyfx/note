@@ -2,7 +2,7 @@
 title: Java 目录
 description: 收录 Java 基础、并发和标准库笔记。
 label: "Java"
-order: 600
+order: 700
 ---
 
 1. [Java 基础](basic)

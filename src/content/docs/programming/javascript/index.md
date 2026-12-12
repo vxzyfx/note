@@ -1,7 +1,7 @@
 ---
 title: JavaScript目录
 label: "JavaScript"
-order: 400
+order: 500
 ---
 
 1. [JavaScript 基础语法](basic)

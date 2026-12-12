@@ -1,7 +1,7 @@
 ---
 title: nix语言
 label: "Nix"
-order: 1300
+order: 1400
 ---
 
 ## 1. 数据类型

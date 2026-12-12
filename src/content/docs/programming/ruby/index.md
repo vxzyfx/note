@@ -1,7 +1,7 @@
 ---
 title: Ruby基础
 label: "Ruby"
-order: 1600
+order: 1700
 ---
 
 

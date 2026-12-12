@@ -1,7 +1,7 @@
 ---
 title: 汇编目录
 label: "汇编"
-order: 800
+order: 900
 ---
 
 1. [x86 汇编](x86)

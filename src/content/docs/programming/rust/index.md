@@ -2,7 +2,7 @@
 title: Rust 语言目录
 description: 收录 Rust 基础、并发、trait、技巧和标准库笔记。
 label: "Rust"
-order: 300
+order: 400
 ---
 
 1. [Rust 基础](basic)
